@@ -10,8 +10,8 @@ Metodología:
   Salida  — Ranking + exportación Excel
 
 Uso:
-  python etf_base_screener_v2.py               # lista corta de ejemplo (ETF_UNIVERSO)
-  python etf_base_screener_v2.py SCHD VYM      # tickers indicados (sin ficha en ETF_META,
+  python etf_base_screener.py                  # lista corta de ejemplo (ETF_UNIVERSO)
+  python etf_base_screener.py SCHD VYM         # tickers indicados (sin ficha en ETF_META,
                                                # el filtro de expense ratio no se aplica)
 
 Proyecto educativo. No es asesoría financiera ni recomendación de compra o venta.
@@ -28,7 +28,7 @@ import time
 
 warnings.filterwarnings("ignore")
 
-OUTPUT_DIR = os.environ.get("TALADRO_OUTPUT_DIR", os.path.join(os.path.dirname(__file__), "output", "etf_base_v2"))
+OUTPUT_DIR = os.environ.get("TALADRO_OUTPUT_DIR", os.path.join(os.path.dirname(__file__), "output", "etf_base"))
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 HOY        = date.today().strftime("%Y%m%d")
 ANO_ACTUAL = date.today().year
@@ -785,7 +785,7 @@ def main(args=None):
 
     df = pd.DataFrame(rows)
     run_ts  = datetime.now().strftime("%Y-%m-%d %H:%M")
-    excel_path = os.path.join(OUTPUT_DIR, f"etf_base_v2_{HOY}.xlsx")
+    excel_path = os.path.join(OUTPUT_DIR, f"etf_base_{HOY}.xlsx")
     with pd.ExcelWriter(excel_path, engine="openpyxl") as writer:
         df.to_excel(writer, index=False, sheet_name="Ranking ETFs Base")
         # Hoja descartados N1
@@ -812,7 +812,7 @@ def main(args=None):
             {"Campo": "Criterios N1 (AUM)",  "Valor": f"≥ {CRITERIOS['aum_min']/1e9:.1f}B USD"},
             {"Campo": "Criterios N1 (Yield)", "Valor": f"{CRITERIOS['yield_min']*100:.1f}% – {CRITERIOS['yield_max']*100:.0f}%"},
             {"Campo": "Criterios N1 (CAGR3Y)", "Valor": f"≥ {CRITERIOS['cagr_div_min']*100:.0f}%"},
-            {"Campo": "Versión screener", "Valor": "etf_base_screener_v2.py"},
+            {"Campo": "Versión screener", "Valor": "etf_base_screener.py"},
         ]
         pd.DataFrame(meta_rows).to_excel(writer, index=False, sheet_name="Metadata")
 

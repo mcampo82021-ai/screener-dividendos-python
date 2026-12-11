@@ -11,7 +11,7 @@ Ordena candidatos para analizar en las tres capas del método del Taladro de Div
 | Script | Capa | Qué entrega |
 | --- | --- | --- |
 | `taladro_screener.py` | Motor: acciones con dividendo creciente | Filtro de descubrimiento (nivel 1), filtro mínimo de compra (`BUY_GATE`), precio máximo por descuento de dividendos (DDRM), semáforo, prueba de sensibilidad y puntaje /100 |
-| `etf_base_screener_v2.py` | Base: ETFs de dividendo | Filtros de entrada y puntaje /100 por rendimiento, renta, riesgo, coste, historial y eficiencia |
+| `etf_base_screener.py` | Base: ETFs de dividendo | Filtros de entrada y puntaje /100 por rendimiento, renta, riesgo, coste, historial y eficiencia |
 | `impulsor_screener.py` | Impulsor: REITs y ETFs de renta | Puntaje /100 de la renta y su riesgo, filtro mínimo de compra para REITs con el criterio de deuda en dos tramos |
 
 ### El precio máximo (capa Motor)
@@ -61,8 +61,8 @@ python taladro_screener.py MSFT ADP        # tus tickers
 python taladro_screener.py --sp500         # todo el S&P 500, desde Wikipedia (tarda varios minutos)
 
 # Capa Base
-python etf_base_screener_v2.py             # ejemplo: SCHD, VYM, DGRO, VIG, HDV
-python etf_base_screener_v2.py SCHD VYM    # tus tickers
+python etf_base_screener.py                # ejemplo: SCHD, VYM, DGRO, VIG, HDV
+python etf_base_screener.py SCHD VYM       # tus tickers
 
 # Capa Impulsor
 python impulsor_screener.py                # REITs de ejemplo: O y NNN
@@ -70,7 +70,7 @@ python impulsor_screener.py                # REITs de ejemplo: O y NNN
 
 **Dónde quedan los resultados:**
 - Motor: `output/motor_AAAAMMDD/` (CSV y Excel).
-- Base: `output/etf_base_v2/`.
+- Base: `output/etf_base/`.
 - Impulsor: `output/impulsor/`.
 
 Las descargas se guardan por día en `cache/`. Puedes cambiar ambas carpetas con las variables `TALADRO_OUTPUT_DIR` y `TALADRO_CACHE_DIR`.
@@ -118,6 +118,7 @@ Son cuatro reglas que el screener aplica a los datos de Yahoo antes de calcular 
 - **D0 por fecha ex-dividendo.** El screener toma los dividendos solo de `yfinance`, que fecha cada pago por su fecha ex-dividendo y no por la fecha en que se cobra. Cerca de un pago, D0 puede incluir un dividendo que todavía no se ha cobrado.
 - **Aproximaciones en REITs y BDCs.** En la capa Motor, el payout de REITs y BDCs se aproxima con el payout sobre EPS, porque Yahoo no publica AFFO ni NII. La capa Impulsor usa el AFFO de la ficha manual.
 - **El foso es un indicador, no un juicio.** La columna «calidad (proxy)» resume ROIC, margen bruto, ROA y sector en un momento dado. No confirma una ventaja competitiva duradera.
+- **Años de aumento del dividendo:** se cuentan solo con el historial que entrega Yahoo y pueden subestimar rachas largas de empresas con décadas de aumentos.
 - **Las fichas manuales envejecen.** Los datos de REIT_REF se actualizan cada trimestre. Los de este repositorio son del segundo y tercer trimestre de 2026.
 - **Puntaje no es recomendación.** Un puntaje alto dice que el activo merece análisis, no que haya que comprarlo.
 
