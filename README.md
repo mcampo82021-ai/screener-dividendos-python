@@ -36,7 +36,7 @@ La prueba de sensibilidad recalcula el máximo con g un punto menor. Si el máxi
 Requisitos: Python 3.14 (es la versión probada) y conexión a internet.
 
 ```bash
-git clone [URL] screener-dividendos-python
+git clone https://github.com/mcampo82021-ai/screener-dividendos-python.git
 cd screener-dividendos-python
 
 python3.14 -m venv .venv
