@@ -1,0 +1,7 @@
+# Probado con Python 3.14.5 el 11-dic-2026 (pruebas + corrida corta de las tres capas)
+yfinance==1.8.0
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2
+openpyxl==3.1.5
+lxml==6.2.1

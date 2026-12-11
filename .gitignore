@@ -1,0 +1,14 @@
+# Resultados y descargas (se regeneran)
+output/
+cache/
+
+# Entorno y secretos
+.venv/
+venv/
+.env
+*.env
+
+# Sistema
+__pycache__/
+*.pyc
+.DS_Store
